@@ -210,15 +210,16 @@ def main():
         parser.print_help()
 
         cprint("Listing all the groups:", "white", attrs=["bold"])
+
+        temp_colors = ["light_green", "light_yellow"]
         for i, group in enumerate(web_groups.get_groups()):
-            cprint(f"{i+1}. {group}", "white")
+            cprint(f"{i+1}. {group} ", f"{temp_colors[i%len(temp_colors)]}", end=' ')
 
         cprint("\nListing all the Chrome Profile:", "white", attrs=["bold"])
         for idx, info in indexed_profiles.items():
             cprint(f"{idx}. {info['display_name'] }", "cyan")
         print()
         args = web_groups.prompt_for_arguments(parser)
-
 
     chrome_folder = None
     if args and args.chrome_profile:
@@ -234,7 +235,9 @@ def main():
         else:
             cprint(f"Warning: Chrome profile '{args.chrome_profile}' not found.","red")
 
-    if args is None or not any([args.add_group,args.add_webpage,args.list_groups,args.remove_group,args.open_group,args.task_num]):
+    if args is None or not any(
+        [args.add_group,args.add_webpage,args.list_groups,args.remove_group,args.open_group,args.task_num]
+    ):
         web_groups.open_base_links_and_exit(chrome_folder)
 
     if args.task_num:
@@ -277,7 +280,6 @@ def main():
                 web_groups.open_webpage(link, chrome_folder)
         else:
             cprint(f"Group {group} does not exist.", "red")
-
 
 if __name__ == '__main__':
     main()
