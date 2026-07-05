@@ -31,8 +31,8 @@ class WebGroups:
         self.base_links = {
             "Default": [
                 "https://www.google.com",
-                "https://www.youtube.com",
-                "https://github.com/Alishah634/"
+                # "https://www.youtube.com",
+                # "https://github.com/Alishah634/"
                 ]
         }
         self.load_web_groups_from_csv()
